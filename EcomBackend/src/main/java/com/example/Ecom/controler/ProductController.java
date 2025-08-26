@@ -48,6 +48,15 @@ public class ProductController {
         }
 
     }
+    @GetMapping("/product/{productId}/image")
+    public ResponseEntity<byte[]> getProductImage(@PathVariable int productId) {
+        Product product = service.getProductById(productId);
+        if (product.getId() > 0) {
+            return new ResponseEntity<>(product.getImageData(), HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
         @PutMapping("/product/{id}")
     public ResponseEntity<String> updateProduct(@RequestPart Product product,@RequestPart MultipartFile imageFile){
         Product updateP = null;

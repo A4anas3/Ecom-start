@@ -166,7 +166,7 @@ const Product = () => {
             >
               Update
             </button>
-            {/* <UpdateProduct product={product} onUpdate={handleUpdate} /> */}
+
             <button
               className="btn btn-primary"
               type="button"
